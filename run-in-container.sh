@@ -44,17 +44,10 @@ print()
 for r in data["results"]:
     att = r["attestation"]
     print("SYMBOL:", att["displayName"], "->", r["mappingStatus"])
-    # One chain per unique entrypoint (the shortest; ties prefer
-    # all-definite, then output order). The full chain set stays in the
-    # JSON artifact.
-    byroot = {}
-    for c in r["chains"]:
-        key = c["root"]["caller"]
-        best = byroot.get(key)
-        if best is None or len(c["edges"]) < len(best["edges"]) or (
-                len(c["edges"]) == len(best["edges"])
-                and c["allEdgesDefinite"] and not best["allEdgesDefinite"]):
-            byroot[key] = c
+    # The adapter's native per-entrypoint selection (#100/PR #101):
+    # one shortest chain per (symbol, entrypoint) pair, computed in the
+    # analysis output itself. The full chain set stays in the JSON.
+    byroot = {c["root"]["caller"]: c for c in r.get("entrypoints", [])}
     print("  %d entrypoints reach this symbol (%d total chains in the full output):"
           % (len(byroot), len(r["chains"])))
     for root, c in sorted(byroot.items()):

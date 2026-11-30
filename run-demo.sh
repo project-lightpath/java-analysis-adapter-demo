@@ -20,7 +20,7 @@ cd "$(dirname "$0")"
 DEMO=$(pwd)
 
 ADAPTER_REPO="https://github.com/project-lightpath/java-analysis-adapter.git"
-ADAPTER_REF="${ADAPTER_REF:-f1b69b8a2d8b23208f08d093d104cffeb51fb92b}"
+ADAPTER_REF="${ADAPTER_REF:-7f0b66f0f59fce4a30fe55e88603c2365714bacc}"
 APP_REPO="https://github.com/project-lightpath/tssc-validated-pattern.git"
 APP_REF="${APP_REF:-8e2b6d36c08997af42b3fc776e83463f8f52a27f}"
 ADAPTER_DIR="${ADAPTER_DIR:-$DEMO/adapter}"
@@ -104,17 +104,10 @@ print()
 for r in data["results"]:
     att = r["attestation"]
     print("SYMBOL:", att["displayName"], "->", r["mappingStatus"])
-    # One chain per unique entrypoint (the shortest; ties prefer
-    # all-definite, then output order). The full chain set stays in the
-    # JSON artifact.
-    byroot = {}
-    for c in r["chains"]:
-        key = c["root"]["caller"]
-        best = byroot.get(key)
-        if best is None or len(c["edges"]) < len(best["edges"]) or (
-                len(c["edges"]) == len(best["edges"])
-                and c["allEdgesDefinite"] and not best["allEdgesDefinite"]):
-            byroot[key] = c
+    # The adapter's native per-entrypoint selection (#100/PR #101):
+    # one shortest chain per (symbol, entrypoint) pair, computed in the
+    # analysis output itself. The full chain set stays in the JSON.
+    byroot = {c["root"]["caller"]: c for c in r.get("entrypoints", [])}
     print("  %d entrypoints reach this symbol (%d total chains in the full output):"
           % (len(byroot), len(r["chains"])))
     for root, c in sorted(byroot.items()):
