@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "lightwell-production",
+  "fixtureId": "lightwell-spring-boot",
+  "fixture": {"id": "lightwell-spring-boot", "javaRelease": 17, "repositoryPath": "@APP_ROOT@"},
+  "profile": {"id": "lightwell-production", "version": "1.0.0", "digest": "demo-profile-digest"},
+  "application": {"id": "lightwell-spring-boot", "name": "Lightwell", "repository": "https://github.com/project-lightpath/tssc-validated-pattern"},
+  "framework": "spring-boot",
+  "frameworkVersion": "2.7.18",
+  "javaRelease": 17,
+  "repositoryRoot": "@APP_ROOT@",
+  "sourceRevision": "0123456789012345678901234567890123456789",
+  "selectedProfile": "production",
+  "analysisScope": "production",
+  "sourceRoots": [{
+    "declaredPath": "application/src/main/java",
+    "path": "@SOURCE_ROOT@",
+    "scope": "production",
+    "generated": false,
+    "included": true,
+    "required": true,
+    "fingerprint": "demo-source-fingerprint"
+  }],
+  "dependencyClasspath": @CLASSPATH_ARRAY@,
+  "dependencyClasspathRequired": false,
+  "applicationClasses": "@APPLICATION_CLASSES@",
+  "frameworkMetadata": [
+    {
+      "id": "spring-bean-annotations",
+      "kind": "source_annotations",
+      "status": "observed",
+      "path": "application/src/main/java"
+    },
+    {
+      "id": "spring-data-repository-contract",
+      "kind": "source_interface_metadata",
+      "status": "observed",
+      "path": "application/src/main/java"
+    },
+    {
+      "id": "spring-web-annotations",
+      "kind": "source_annotations",
+      "status": "observed",
+      "path": "application/src/main/java"
+    }
+  ],
+  "provenance": {
+    "sourceRepository": "https://github.com/project-lightpath/tssc-validated-pattern.git",
+    "sourceReference": "0123456789012345678901234567890123456789",
+    "sourceRevision": "0123456789012345678901234567890123456789",
+    "sourceFingerprint": "demo-source-fingerprint",
+    "generatedSourceFingerprint": "demo-generated-fingerprint",
+    "dependencyFingerprint": "demo-dependency-fingerprint",
+    "buildFingerprint": "demo-build-fingerprint",
+    "toolchainFingerprint": "demo-toolchain-fingerprint",
+    "analyzerFingerprint": "demo-analyzer-fingerprint",
+    "gitRevision": "0123456789012345678901234567890123456789",
+    "providerRuntime": "project-lightpath/java-analysis-adapter@0.1.0/java-17",
+    "profileDigest": "demo-profile-digest",
+    "preparedAt": "2026-11-29T00:00:00Z",
+    "freshness": {"maxAgeSeconds": 86400}
+  }
+}

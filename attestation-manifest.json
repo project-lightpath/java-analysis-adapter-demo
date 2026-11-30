@@ -1,0 +1,18 @@
+{
+  "schemaVersion" : "0.1.0",
+  "artifact" : "AttestationManifest",
+  "note" : "Demo manifest over the Lightwell spring-boot-example: one dependency public symbol (the CVE-shaped question: if this library method is affected, what production code reaches it?) and one application entry point.",
+  "symbols" : [ {
+    "kind" : "method",
+    "className" : "org.springframework.data.jpa.repository.support.SimpleJpaRepository",
+    "methodName" : "save",
+    "descriptor" : "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "language" : "java",
+    "relationship" : "directly_affected_public_api"
+  }, {
+    "kind" : "method",
+    "className" : "com.redhat.lightwell.controller.AccountController",
+    "methodName" : "create",
+    "relationship" : "public_entry_point"
+  } ]
+}
