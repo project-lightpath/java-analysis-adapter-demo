@@ -63,3 +63,20 @@ for r in data["results"]:
     print("  unterminated branches: %d" % len(r["unterminated"]))
     print()
 PYEOF
+
+echo "Certainty legend:"
+echo "  definite   — proven: compiler semantics or a framework guarantee."
+echo "  possible   — real but unproven from source alone (e.g. which implementation"
+echo "               the container injects for an interface call). Not a probability:"
+echo "               it marks the hops that need runtime verification."
+echo "  unresolved — abstained: never shown as a chain; reported as unterminated."
+echo ""
+echo "  Reading the impact answer: every entrypoint listed above REACHES the"
+echo "  affected symbol — the walk only reports paths that exist. The certainty"
+echo "  grades say how much verification each path needs:"
+echo "    0 possible hops  -> impacted as-written; act on it."
+echo "    N possible hops  -> impacted via a path whose runtime wiring needs"
+echo "                        N checks (e.g. confirm no repositoryBaseClass"
+echo "                        override) before acting on it."
+echo ""
+echo "Full artifacts: /out/facts.json, /out/reachability.json"
