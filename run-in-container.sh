@@ -58,11 +58,15 @@ for r in data["results"]:
     print("  %d entrypoints reach this symbol (%d total chains in the full output):"
           % (len(byroot), len(r["chains"])))
     for root, c in sorted(byroot.items()):
-        print("  chain to %s (all edges definite: %s):" % (root, c["allEdgesDefinite"]))
-        for e in c["edges"]:
-            print("    %-24s %-9s %s" % (
-                e["relationshipType"], e["certainty"],
-                " <- ".join(p.split(".")[-1] for p in (e["caller"], e["callee"]))))
+        possible = sum(1 for e in c["edges"] if e["certainty"] != "definite")
+        print("  %s  --reaches-->  the affected symbol  (%d hop(s), %d possible)"
+              % (root, len(c["edges"]), possible))
+        for e in reversed(c["edges"]):
+            print("      -> %-26s (%s)  %s" % (
+                e["relationshipType"], e["certainty"], e["caller"].split(".")[-1]))
+        if c["edges"]:
+            print("      = the attested symbol: %s"
+                  % c["edges"][0]["callee"].split(".")[-1])
     print("  unterminated branches: %d" % len(r["unterminated"]))
     print()
 PYEOF
