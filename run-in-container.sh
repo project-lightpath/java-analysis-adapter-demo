@@ -44,19 +44,25 @@ print()
 for r in data["results"]:
     att = r["attestation"]
     print("SYMBOL:", att["displayName"], "->", r["mappingStatus"])
-    shown = 0
+    # One chain per unique entrypoint (the shortest; ties prefer
+    # all-definite, then output order). The full chain set stays in the
+    # JSON artifact.
+    byroot = {}
     for c in r["chains"]:
-        if shown >= 4:
-            print("  ... and %d more chains" % (len(r["chains"]) - shown))
-            break
-        shown += 1
-        print("  chain (all edges definite: %s):" % c["allEdgesDefinite"])
+        key = c["root"]["caller"]
+        best = byroot.get(key)
+        if best is None or len(c["edges"]) < len(best["edges"]) or (
+                len(c["edges"]) == len(best["edges"])
+                and c["allEdgesDefinite"] and not best["allEdgesDefinite"]):
+            byroot[key] = c
+    print("  %d entrypoints reach this symbol (%d total chains in the full output):"
+          % (len(byroot), len(r["chains"])))
+    for root, c in sorted(byroot.items()):
+        print("  chain to %s (all edges definite: %s):" % (root, c["allEdgesDefinite"]))
         for e in c["edges"]:
             print("    %-24s %-9s %s" % (
                 e["relationshipType"], e["certainty"],
                 " <- ".join(p.split(".")[-1] for p in (e["caller"], e["callee"]))))
-        print("    ROOT: %s (%s)" % (c["root"]["caller"], c["root"]["certainty"]))
-    print("  total chains: %d | unterminated branches: %d" % (
-        len(r["chains"]), len(r["unterminated"])))
+    print("  unterminated branches: %d" % len(r["unterminated"]))
     print()
 PYEOF
