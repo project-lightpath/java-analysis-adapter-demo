@@ -34,7 +34,7 @@ data = json.load(open(sys.argv[1]))
 facts = json.load(open(sys.argv[2]))
 fw = facts["frameworkFacts"]
 kinds = Counter(f["relationshipType"] for f in fw)
-print("framework facts (the IoC layer a code graph cannot see):")
+print("framework facts (the container's runtime wiring):")
 for kind in ("dependency_injection", "delegated_implementation",
              "generated_implementation", "proxy_dispatch",
              "framework_entrypoint", "lifecycle_callback"):

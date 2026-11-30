@@ -46,24 +46,25 @@ Paths that dead-end are **reported, not hidden**: the summary counts
 internal service nothing invokes), so "no" is an answer with evidence,
 not an empty result.
 
-## Why this is not a code graph
+## The framework layer
 
-Tools that index code (ASTs, LSP references, "graphify"-style code
-maps) see syntax. They cannot see the **framework's inversion of
-control** — and the demo output shows that layer explicitly:
+The application's behavior is not fully described by its source text:
+the Spring container injects dependencies, generates proxies, and
+invokes entrypoints at runtime. The adapter models that layer
+explicitly, and the demo output shows it:
 
-| Framework fact (this demo, real app) | Count | What a code graph does |
+| Framework fact (this demo, real app) | Count | What it captures |
 | --- | --- | --- |
-| `dependency_injection` — which bean is wired into which constructor | 32 | sees a field; cannot know what the container injects |
-| `delegated_implementation` — Spring Data's guaranteed backing (`SimpleJpaRepository`) behind each repository interface | 102 | sees an interface; cannot know the runtime implementation |
-| `generated_implementation` — framework-generated proxies/fragments | 102 | not present in source at all |
-| `proxy_dispatch` | 10 | not present in source at all |
-| `framework_entrypoint` — routes, listeners, scheduled tasks, `main` | 20 | a method like any other; no notion of framework invocation |
-| `lifecycle_callback` | 5 | — |
+| `dependency_injection` — which bean is wired into which constructor | 32 | the container's wiring decisions |
+| `delegated_implementation` — Spring Data's guaranteed backing (`SimpleJpaRepository`) behind each repository interface | 102 | the runtime implementation of an interface |
+| `generated_implementation` — framework-generated proxies/fragments | 102 | code that exists only at runtime |
+| `proxy_dispatch` | 10 | dispatch through generated proxies |
+| `framework_entrypoint` — routes, listeners, scheduled tasks, `main` | 20 | methods the framework invokes |
+| `lifecycle_callback` | 5 | container lifecycle hooks |
 
 The reachability chains are built **on** this layer: the walk from
-`SimpleJpaRepository#save` to `POST /api/accounts` crosses the IoC
-seams a code graph cannot cross — interface dispatch it cannot prove
+`SimpleJpaRepository#save` to `POST /api/accounts` crosses the
+container's seams — interface dispatch the source alone cannot prove
 is graded `possible` (`declared_invokes`), and the framework's
 guaranteed delegation is graded `definite`. Nothing is guessed up.
 
