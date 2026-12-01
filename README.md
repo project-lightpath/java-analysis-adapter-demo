@@ -87,9 +87,23 @@ abstention is always the safe direction.
 
 | Input | What it is |
 | --- | --- |
-| `context.template.json` | the analysis handoff: source roots, compiled classes, dependency classpath, framework metadata (paths are rendered by the script) |
+| `context.template.json` | this demo's analysis handoff (a complete `analysis-context.json`; the script renders its paths) |
 | `attestation-manifest.json` | the signed public symbols to answer for — class + method + JVM descriptor, or a bare entry point |
 | your application | any Maven-built JVM project: build it, point the context at its `src/main/java` + `target/classes` + dependency classpath |
+
+## CLI reference
+
+The adapter's [user guide][user-guide] is the single source of truth for
+the manual-analysis CLI: prerequisites, the analysis-context contract,
+the full flag surface (including the `ADVISORY` shell-env-only
+`$`-mangling rule), reading the output documents, and exit codes.
+
+The link is pinned to adapter revision `2634cb9` (the revision
+`run-demo.sh` fetches by default), so it matches what this demo actually
+runs. Only the demo-specific walkthrough — the fixture, the container
+path, and the expected output — lives in this README.
+
+[user-guide]: https://github.com/project-lightpath/java-analysis-adapter/blob/2634cb95748dc426a9f0f9d042155680e0e0d9d6/docs/user-guide.md
 
 ## Container path
 
