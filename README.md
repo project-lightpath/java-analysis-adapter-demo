@@ -98,10 +98,12 @@ the manual-analysis CLI: prerequisites, the analysis-context contract,
 the full flag surface (including the `ADVISORY` shell-env-only
 `$`-mangling rule), reading the output documents, and exit codes.
 
-The link is pinned to adapter revision `2634cb9` (the revision
-`run-demo.sh` fetches by default), so it matches what this demo actually
-runs. Only the demo-specific walkthrough — the fixture, the container
-path, and the expected output — lives in this README.
+The link is pinned to adapter revision `2634cb9`, the revision
+`run-demo.sh` fetches by default on a fresh checkout. A reused `adapter/`
+directory or an `ADAPTER_REF` override runs a different revision, so the
+guide matches the default demo run rather than every local run. Only the
+demo-specific walkthrough — the fixture, the container path, and the
+expected output — lives in this README.
 
 [user-guide]: https://github.com/project-lightpath/java-analysis-adapter/blob/2634cb95748dc426a9f0f9d042155680e0e0d9d6/docs/user-guide.md
 
