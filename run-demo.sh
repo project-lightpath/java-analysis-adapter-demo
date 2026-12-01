@@ -20,7 +20,8 @@ cd "$(dirname "$0")"
 DEMO=$(pwd)
 
 ADAPTER_REPO="https://github.com/project-lightpath/java-analysis-adapter.git"
-ADAPTER_REF="${ADAPTER_REF:-fb07b4ef0c8cf383b4dc8fbabcf2c20fe89eaa04}"
+# Keep the README's user-guide link pinned to this revision.
+ADAPTER_REF="${ADAPTER_REF:-2634cb95748dc426a9f0f9d042155680e0e0d9d6}"
 APP_REPO="https://github.com/project-lightpath/tssc-validated-pattern.git"
 APP_REF="${APP_REF:-8e2b6d36c08997af42b3fc776e83463f8f52a27f}"
 ADAPTER_DIR="${ADAPTER_DIR:-$DEMO/adapter}"
